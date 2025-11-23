@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id   Int   @id @default(autoincrement())
+  name String
+}
+
+model ProductOption {
+  id   Int   @id @default(autoincrement())
+  productId Int
+  price     Int
+  stock     Int
+  version   Int @default(0)
+}
+
+model Order {
+  id   Int   @id @default(autoincrement())
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
+
+model OrderDetail {
+  id   Int   @id @default(autoincrement())
+  orderId         Int
+  productOptionId Int
+  qty             Int
+  unitPrice       Int
+}
